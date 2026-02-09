@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secret Love Vault ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* Body and background */
+body {
+  height:100vh;
+  width:100vw;
+  font-family:'Segoe UI', sans-serif;
+  overflow:hidden;
+  position:relative;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+
+/* Floating hearts background */
+.heart-float {
+  position:absolute;
+  bottom:-50px;
+  font-size:24px;
+  animation: floatUp 6s linear infinite;
+  opacity:0.8;
+}
+@keyframes floatUp {
+  0% { transform:translateY(0) scale(1); opacity:1;}
+  100% { transform:translateY(-120vh) scale(1.5); opacity:0;}
+}
+
+/* Password screen full viewport */
+#passwordScreen {
+  position:absolute;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.75);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  z-index:10;
+}
+
+#passwordScreen h1 {
+  font-size:3rem;
+  margin-bottom:20px;
+  text-shadow: 0 0 15px #ff4f81;
+}
+
+#passwordScreen input {
+  padding:15px;
+  border-radius:10px;
+  border:none;
+  width:250px;
+  font-size:1rem;
+  text-align:center;
+  margin-top:10px;
+}
+
+#passwordScreen button {
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:#ff4f81;
+  color:white;
+  font-weight:bold;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.3s;
+}
+#passwordScreen button:hover {
+  transform:scale(1.05);
+  background:#ff79a1;
+}
+
+#errorMsg {
+  color:#ffcccc;
+  margin-top:15px;
+  display:none;
+  font-weight:bold;
+}
+
+/* Main love card */
+#mainCard {
+  display:none;
+  background: rgba(255,255,255,0.15);
+  padding: 40px 30px;
+  border-radius: 25px;
+  max-width:420px;
+  width:90%;
+  text-align:center;
+  box-shadow:0 10px 40px rgba(0,0,0,0.35);
+  animation: fadeIn 2s ease forwards;
+}
+
+/* Elements inside main card */
+h1 { font-size:2.4rem; }
+.heart { font-size:3rem; margin:15px 0; animation:beat 1s infinite; }
+p { font-size:1.1rem; line-height:1.6; }
+#showLoveBtn {
+  margin-top:20px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#fff;
+  color:#ff4f81;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+#showLoveBtn:hover { transform:scale(1.05); background:#ffe1ea; }
+
+/* Photo box */
+.photo-box { display:none; margin-top:25px; animation:popIn 1s ease forwards; }
+.photo-box img { width:200px; height:200px; border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:0 0 40px rgba(255,105,180,0.95);}
+.photo-text { margin-top:12px; font-weight:bold; font-size:1.1rem; }
+
+/* Animations */
+@keyframes beat { 0%,100%{transform:scale(1);}50%{transform:scale(1.2);} }
+@keyframes fadeIn { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+@keyframes popIn { from{opacity:0; transform:scale(0.5);} to{opacity:1; transform:scale(1);} }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts container -->
+<div id="heartsContainer"></div>
+
+<!-- Password Vault -->
+<div id="passwordScreen">
+  <h1>Enter the Secret Code 💌</h1>
+  <input type="password" id="passInput" placeholder="our password">
+  <button onclick="checkPassword()">Unlock</button>
+  <p id="errorMsg">Wrong password 😢</p>
+</div>
+
+<!-- Main Love Card -->
+<div id="mainCard">
+  <h1>Hey My Love Faith💕</h1>
+  <div class="heart">❤️</div>
+  <p>Nyambu ,Every heartbeat reminds me of you.<br>This moment… this song… this feeling — it’s all you.</p>
+  <button id="showLoveBtn">Click Me 💌</button>
+
+  <div class="photo-box" id="photoBox">
+    <img src="her.jpg" alt="My Love">
+    <p class="photo-text">I choose you. Today, tomorrow, always 🥰</p>
+  </div>
+</div>
+
+<!-- Music -->
+<audio id="loveMusic" preload="auto">
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const correctPassword = "loveforever"; // 🔑 Set your secret code here
+
+// Password check
+function checkPassword() {
+  const input = document.getElementById("passInput").value;
+  const error = document.getElementById("errorMsg");
+  const screen = document.getElementById("passwordScreen");
+  const main = document.getElementById("mainCard");
+
+  if(input === correctPassword) {
+    screen.style.display="none";
+    main.style.display="block";
+    startHearts(); // Start background hearts once unlocked
+  } else {
+    error.style.display="block";
+  }
+}
+
+/* Click button to show photo and play music */
+document.getElementById("showLoveBtn").addEventListener("click", () => {
+  const music = document.getElementById("loveMusic");
+  const box = document.getElementById("photoBox");
+  box.style.display="block";
+  music.currentTime=0;
+  music.volume=1;
+  music.play().catch(e=>console.log("Click allowed music only."));
+});
+
+/* Floating hearts effect */
+function startHearts() {
+  setInterval(()=>{
+    const h = document.createElement("div");
+    h.className="heart-float";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(4+Math.random()*3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+  },400);
+}
+</script>
+
+</body>
+</html>
